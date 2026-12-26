@@ -1,18 +1,17 @@
-"""Dots, Then Silence - one line for make.fun."""
-
+"""Dots, Then Silence - one-liner entry, revised."""
 import os
-from pathlib import Path
 
-LINE = (
+TEXT = (
     "Those dots vanished, so now I'm rehearsing replies to a message "
     "that may just say 'ok' while my tea goes cold."
 )
 
 
 def main() -> None:
-    output_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR") or "/output")
-    output_dir.mkdir(parents=True, exist_ok=True)
-    (output_dir / "entry.txt").write_text(LINE + "\n", encoding="utf-8")
+    os.makedirs("/output", exist_ok=True)
+    with open("/output/entry.txt", "w", encoding="utf-8") as fh:
+        fh.write(TEXT + "\n")
+    print(TEXT)
 
 
 if __name__ == "__main__":
